@@ -1,16 +1,16 @@
 const BASE_URL = "https://images-api.nasa.gov/search";
 
 // Build the search URL. Only images, paged.
-export function buildSearchUrl({ query, page = 1, pageSize = 24 }) {
+export function buildSearchUrl({ query, center, page = 1, pageSize = 24 }) {
   const params = new URLSearchParams({
     q: query,
     media_type: "image",
     page: String(page),
     page_size: String(pageSize),
   });
+  if (center) params.set("center", center);
   return `${BASE_URL}?${params}`;
 }
-
 // Turn NASA's nested response into a flat shape our components use.
 export function normalizeSearch(raw) {
   if (!raw?.collection) return null;
