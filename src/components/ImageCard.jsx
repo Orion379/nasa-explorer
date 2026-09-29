@@ -1,6 +1,6 @@
-function ImageCard({ item }) {
+function ImageCard({ item, onSelect }) {
   return (
-    <article className="image-card">
+    <article className="image-card" onClick={() => onSelect(item)}>
       {item.thumbnail ? (
         <img src={item.thumbnail} alt={item.title} loading="lazy" />
       ) : (
