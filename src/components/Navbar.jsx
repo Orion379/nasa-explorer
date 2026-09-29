@@ -4,7 +4,7 @@ function Navbar() {
   return (
     <nav>
       <NavLink to="/">Today</NavLink>
-      <NavLink to="/mars">Mars</NavLink>
+      <NavLink to="/explore">Explore</NavLink>
     </nav>
   );
 }

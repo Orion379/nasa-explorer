@@ -1,14 +1,14 @@
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
-import MarsGallery from "./pages/MarsGallery";
+import Explore from "./pages/Explore";
 
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
-        <Route path="/mars" element={<MarsGallery />} />
+        <Route path="/explore" element={<Explore />} />
       </Route>
     </Routes>
   );
