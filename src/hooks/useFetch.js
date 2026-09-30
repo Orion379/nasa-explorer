@@ -1,14 +1,20 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 export default function useFetch(url) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [retryCount, setRetryCount] = useState(0);
+
+  const retry = useCallback(() => setRetryCount((c) => c + 1), []);
 
   useEffect(() => {
+    if (!url) {
+      setLoading(false);
+      return;
+    }
     const controller = new AbortController();
     setLoading(true);
-    setError(null);
 
     fetch(url, { signal: controller.signal })
       .then((res) => {
@@ -24,7 +30,7 @@ export default function useFetch(url) {
       });
 
     return () => controller.abort();
-  }, [url]);
+  }, [url, retryCount]); // retryCount added here
 
-  return { data, loading, error };
+  return { data, loading, error, retry };
 }
