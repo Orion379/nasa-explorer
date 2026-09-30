@@ -1,19 +1,180 @@
+:root {
+  --bg: #eef3f9;
+  --surface: #ffffff;
+  --surface-hover: #eaf1f9;
+  --border: #d7e2ee;
+  --text: #1c2b3a;
+  --text-muted: #5b7186;
+  --accent: #4f87c2;
+  --accent-soft: #e4eefa;
+  --radius: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.4rem; }
+
+p { color: var(--text-muted); margin: 0 0 0.75rem; }
+
+a { color: var(--accent); }
+
+button {
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+button:hover { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; border-color: var(--accent); }
+
+input[type="text"],
+input[type="date"] {
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+}
+
+/* --- Layout --- */
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid transparent;
+}
+
+nav a.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+main label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+}
+
+/* --- Image grid / cards --- */
+
 .image-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
+  margin-top: 1rem;
 }
+
+.image-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.image-card:hover { border-color: var(--accent); }
 
 .image-card img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  display: block;
 }
+
+.image-card__placeholder {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.image-card h3 {
+  font-size: 0.95rem;
+  padding: 0.75rem 0.75rem 0.25rem;
+}
+
+.image-card p {
+  font-size: 0.8rem;
+  padding: 0 0.75rem 0.75rem;
+  margin: 0;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+/* --- Modal --- */
 
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(11, 22, 34, 0.85);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -22,18 +183,20 @@
 }
 
 .modal-content {
-  background: white;
+  background: var(--surface);
+  border: 1px solid var(--border);
   max-width: 700px;
   max-height: 90vh;
   overflow-y: auto;
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: var(--radius);
   position: relative;
 }
 
 .modal-content img {
   width: 100%;
-  border-radius: 4px;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
 }
 
 .modal-close {
@@ -43,14 +206,16 @@
   font-size: 1.5rem;
   background: none;
   border: none;
-  cursor: pointer;
+  color: var(--text-muted);
 }
 
+/* --- Skeleton --- */
+
 .skeleton {
-  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-hover) 50%, var(--surface) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 4px;
+  border-radius: var(--radius);
 }
 
 @keyframes shimmer {

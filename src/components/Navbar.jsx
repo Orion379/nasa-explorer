@@ -5,6 +5,7 @@ function Navbar() {
     <nav>
       <NavLink to="/">Today</NavLink>
       <NavLink to="/explore">Explore</NavLink>
+      <NavLink to="/favorites">Favorites</NavLink>
     </nav>
   );
 }
