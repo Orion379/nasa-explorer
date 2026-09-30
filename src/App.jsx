@@ -4,10 +4,12 @@ import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Explore from "./pages/Explore";
 import Favorites from "./pages/Favorites";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 function App() {
   return (
-    <FavoritesProvider>
+    <ErrorBoundary>
+      <FavoritesProvider>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
@@ -15,7 +17,8 @@ function App() {
           <Route path="/favorites" element={<Favorites />} />
         </Route>
       </Routes>
-    </FavoritesProvider>
+      </FavoritesProvider>
+    </ErrorBoundary>
   );
 }
 
