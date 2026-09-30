@@ -13,15 +13,20 @@ export function normalizeApod(raw) {
   if (!raw) return null;
 
   const isImage = raw.media_type === "image";
+  const isVideo = raw.media_type === "video";
+  const mediaUrl = isImage ? raw.hdurl || raw.url : raw.url;
+
+  // Detect NASA serving a broken/placeholder response during the migration.
+  const looksBroken =
+    mediaUrl?.includes("nasa-logo") || raw.title === "NASA Science";
 
   return {
     title: raw.title,
     date: raw.date,
     explanation: raw.explanation,
     mediaType: raw.media_type,
-    // Images: prefer hdurl (url may be a placeholder right now).
-    // Videos: url is the embed link.
-    mediaUrl: isImage ? raw.hdurl || raw.url : raw.url,
+    mediaUrl,
+    isRenderable: (isImage || isVideo) && !looksBroken,
     credit: raw.copyright?.trim() || null,
     alt: raw.alt || raw.title,
   };
