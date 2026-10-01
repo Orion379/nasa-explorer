@@ -4,11 +4,13 @@ import Footer from "./Footer";
 
 function Layout() {
   return (
-    <>
+    <div className="layout">
       <Navbar />
-      <Outlet />
+      <div className="page-content">
+        <Outlet />
+      </div>
       <Footer />
-    </>
+    </div>
   );
 }
 

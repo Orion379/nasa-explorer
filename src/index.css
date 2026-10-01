@@ -1,3 +1,12 @@
+html, body, #root {
+  height: 100%;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
 :root {
   --bg: #eef3f9;
   --surface: #ffffff;
@@ -243,11 +252,11 @@ nav {
   color: var(--accent);
   letter-spacing: 0.02em;
 }
-
 footer {
+  background: #0f1e30;
   border-top: 1px solid var(--border);
-  margin-top: 3rem;
-  padding: 1.5rem 2rem;
+  margin-top: 4rem;
+  padding: 2.5rem 2rem 1.5rem;
 }
 
 .footer-content {
@@ -255,16 +264,53 @@ footer {
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 2rem;
 }
 
-.footer-content p {
-  margin: 0;
-  font-size: 0.85rem;
+.footer-brand p {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: row;
+  gap: 0.6rem;
+  align-items: flex-end;
+}
+
+.footer-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  opacity: 0.85;
+  transition: color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+  opacity: 1;
+  transform: translateY(-2px);
 }
 
 .footer-meta {
+  max-width: 1100px;
+  margin: 1.5rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
   color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-content {
+  flex: 1;
 }
