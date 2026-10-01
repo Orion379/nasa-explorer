@@ -17,7 +17,7 @@ function Footer() {
 
         <div className="footer-links">
           <a
-            href="https://shorturl.at/qB7Ki"
+            href="https://github.com/Orion379"
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
@@ -28,7 +28,7 @@ function Footer() {
           </a>
 
           <a
-            href="https://github.com/Orion379"
+            href="https://shorturl.at/qB7Ki"
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
