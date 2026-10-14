@@ -6,7 +6,7 @@ A React app for exploring NASA's public data — today's featured astronomy imag
 
 Built as the final project for a 2-month frontend bootcamp (intermediate track: advanced API integration).
 
-**Live demo:** [add your deployed link here, if any]
+**Live demo:** https://nasaarchives.netlify.app/
 
 ## Features
 
