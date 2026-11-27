@@ -4,7 +4,10 @@ function Navbar() {
   return (
     <nav>
       <div className="nav-links">
-        <NavLink to="/">Today</NavLink>
+        <NavLink to="/" end>
+          Home
+        </NavLink>
+        <NavLink to="/today">Today</NavLink>
         <NavLink to="/explore">Explore</NavLink>
         <NavLink to="/favorites">Favorites</NavLink>
       </div>
