@@ -12,10 +12,11 @@
     />
     <script>
   try {
-    var t = JSON.parse(localStorage.getItem("nasa-theme"));
-    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    var t = JSON.parse(localStorage.getItem("nasa-theme")) || "dark";
     document.documentElement.dataset.theme = t;
-  } catch (e) {}
+  } catch (e) {
+    document.documentElement.dataset.theme = "dark";
+  }
 </script>
     <title>NASA Archives Explorer</title>
   </head>
