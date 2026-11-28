@@ -10,6 +10,13 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script>
+  try {
+    var t = JSON.parse(localStorage.getItem("nasa-theme"));
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
     <title>NASA Archives Explorer</title>
   </head>
   <body>
