@@ -1,4 +1,4 @@
-**Live site:** https://nasaarchives.netlify.app/
+**Live site:** https://nasa-archives-explorer.vercel.app/
  
  # NASA Explorer
 
@@ -6,7 +6,7 @@ A React app for exploring NASA's public data — today's featured astronomy imag
 
 Built as the final project for a 2-month frontend bootcamp (intermediate track: advanced API integration).
 
-**Live demo:** https://nasaarchives.netlify.app/
+**Live demo:** https://nasa-archives-explorer.vercel.app/
 
 ## Features
 
